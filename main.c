@@ -1,3 +1,31 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+/* 整数のビット列を反転し、結果をポインタ経由で格納する関数 */
+void reverse_bits(const int *source, int *reversed_result)
+{
+    int remaining = *source;
+    int reversed = 0;
+
+    while (remaining > 0) {
+        reversed = (reversed << 1) | (remaining & 1);
+        remaining >>= 1;
+    }
+
+    *reversed_result = reversed;
+}
+
+int main(void)
+{
+    int input_value = 0;
+    int reversed_value = 0;
+
+    /* 正の整数を読み込み、0以下ならエラー表示して終了する */
+    if (scanf("%d", &input_value) != 1 || input_value <= 0) {
+        printf("NG");
+        return 0;
+    }
+
+    reverse_bits(&input_value, &reversed_value);
+    printf("%d,%d", input_value, reversed_value);
+    return 0;
+}
